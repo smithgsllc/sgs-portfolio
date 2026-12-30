@@ -1242,6 +1242,14 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
 #join-form .join-close { position:absolute; top:10px; right:12px; background:none; border:0; color:#e4e8f0; font-size:28px; line-height:1; cursor:pointer; }
 #join-form .join-status { margin:0; font-size:14px; min-height:1em; }
 #join-form .join-note { margin:-8px 0 0; font-size:12px; color:#aeb6c8; }
+/* ── Join form: large sent confirmation ── */
+#join-form .join-done { display:none; text-align:center; padding:28px 0 6px; outline:0; }
+#join-form.sent > *:not(.join-close):not(.join-done) { display:none; }
+#join-form.sent .join-done { display:block; }
+#join-form .join-check { width:88px; height:88px; margin:0 auto 18px; border-radius:50%; border:3px solid #c9a84c; color:#e2c675; font-size:46px; line-height:86px; }
+#join-form .join-done p { margin:0 0 8px; font-size:21px; color:#fff; }
+#join-form .join-done .join-done-title { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:38px; color:#e2c675; }
+#join-form .join-ok { width:100%; margin-top:18px; }
 </style>
 </head>
 <body>
@@ -1563,19 +1571,26 @@ window.addEventListener('resize', sendHeight);
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
     <button type="submit" class="join-send">Send</button>
     <p class="join-status" role="status"></p>
+    <div class="join-done" tabindex="-1">
+      <div class="join-check" aria-hidden="true">✓</div>
+      <p class="join-done-title">Thank you!</p>
+      <p>Your message has been sent.</p>
+      <button type="button" class="join-send join-ok">Close</button>
+    </div>
   </form>
 </dialog>
 <script>
 /* Join Our Team pop-up form */
 (function(){
   var d=document.getElementById('join-dialog'), f=document.getElementById('join-form'), st=f.querySelector('.join-status'), send=f.querySelector('.join-send');
-  document.getElementById('join-open').addEventListener('click',function(){ st.textContent=''; d.showModal(); });
+  document.getElementById('join-open').addEventListener('click',function(){ st.textContent=''; f.classList.remove('sent'); d.showModal(); });
+  f.querySelector('.join-ok').addEventListener('click',function(){ d.close(); });
   f.querySelector('.join-close').addEventListener('click',function(){ d.close(); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
   f.addEventListener('submit',function(e){
     e.preventDefault(); send.disabled=true; st.textContent='Sending…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
-      .then(function(r){ if(!r.ok) throw 0; f.reset(); st.textContent='Thank you. Your message has been sent.'; })
+      .then(function(r){ if(!r.ok) throw 0; f.reset(); st.textContent=''; f.classList.add('sent'); f.querySelector('.join-done').focus(); })
       .catch(function(){ st.textContent='That did not send. Please try again, or email tiarasmith8@gmail.com.'; })
       .then(function(){ send.disabled=false; });
   });
