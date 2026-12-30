@@ -1259,6 +1259,32 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
  nav .nav-links.open a{display:block;padding:12px 0;color:#fff;font-size:13px;border-bottom:1px solid rgba(255,255,255,.1)}
  nav .nav-links.open a.cap-download-btn{color:#c9a84c !important;background:none !important;border:0 !important;box-shadow:none !important;padding:12px 0 !important}
 }
+
+.nav-links li.has-sub{position:relative}
+.nav-links .sub-toggle{background:none;border:0;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5a6782;padding:10px 0;white-space:nowrap}
+.nav-links .sub-toggle::after{content:' \25BE'}
+.nav-links .sub{display:none;position:absolute;top:100%;left:-16px;min-width:190px;margin:0;padding:6px 0;list-style:none;background:#0b1224;border-bottom:3px solid #c9a84c;z-index:210}
+.nav-links .sub a{display:block;padding:10px 16px;color:#fff !important}
+.nav-links li.has-sub.open>.sub,.nav-links li.has-sub:focus-within>.sub{display:block}
+@media (hover:hover) and (min-width:1001px){.nav-links li.has-sub:hover>.sub{display:block}}
+@media (max-width:1000px){
+ nav .nav-links.open .sub-toggle{display:block;width:100%;text-align:left;color:#fff;font-size:13px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+ nav .nav-links.open .sub{position:static;padding:0 0 0 18px}
+ nav .nav-links.open .sub a{padding:12px 0}
+ nav .nav-links.open li.has-sub:focus-within:not(.open)>.sub{display:none}
+}
+@media (min-width:701px){#credentials .x-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;max-width:1100px}}
+#contact-sgs .footer-name{font-size:19px !important}
+#contact-sgs .footer-slogan{font-size:15px !important;line-height:1.4 !important}
+#contact-sgs .footer-contact{font-size:14px !important;line-height:1.8 !important}
+#contact-sgs .meta-label{font-size:11px !important}
+#contact-sgs .meta-value{font-size:14px !important}
+@media (max-width:700px){
+ footer#contact-sgs{flex-direction:column !important;align-items:flex-start !important;gap:14px !important;padding:24px 20px !important}
+ #contact-sgs .footer-contact{text-align:left !important;white-space:normal !important}
+ #contact-sgs .ft-meta{flex:0 0 auto;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+}
+@media (min-width:1001px){.nav-links{align-items:center}.nav-links li{display:flex;align-items:center}.nav-links li.has-sub .sub li{display:block}.nav-links .sub-toggle,.nav-links>li>a:not(.cap-download-btn){font-size:12px;line-height:20px;letter-spacing:.08em;padding-top:0;padding-bottom:0}.nav-links .sub-toggle{height:36px}.nav-links .sub{top:100%}}
 </style>
 </head>
 <body>
@@ -1288,12 +1314,8 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
   <div class="nav-name">Smith Government Services, LLC</div>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="nav-menu">
-    <li><a href="#overview">Who We Are</a></li>
-    <li><a href="#leaders">Founder</a></li>
-    <li><a href="#competencies">Services</a></li>
-    <li><a href="#serve">Who We Serve</a></li>
-    <li><a href="#why">Why SGS</a></li>
-    <li><a href="#approach">Approach</a></li>
+    <li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false">About</button><ul class="sub"><li><a href="#overview">Who We Are</a></li><li><a href="#leaders">Founder</a></li><li><a href="#why">Why SGS</a></li></ul></li>
+    <li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false">Services</button><ul class="sub"><li><a href="#competencies">Our Services</a></li><li><a href="#serve">Who We Serve</a></li><li><a href="#approach">Our Approach</a></li></ul></li>
     <li><a href="#credentials">Credentials</a></li>
     <li><a href="#contracts">Partner</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1398,7 +1420,7 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
     <div class="gold-line"></div>
     <h2 class="section-heading">OUR <em>CREDENTIALS</em></h2>
   </div>
-  <div class="x-grid"><div class="x-card"><h3>Woman-Owned</h3><p>Small business, Virginia LLC, founded 2023</p></div><div class="x-card"><h3>SAM.gov &amp; eVA</h3><p>Registered, Active<br>UEI EN9HWY8JB926 · CAGE 9F0C4</p></div></div>
+  <div class="x-grid"><div class="x-card"><h3>Woman-Owned</h3><p>Small business, Virginia LLC, founded 2023</p></div><div class="x-card"><h3>SAM.gov &amp; eVA</h3><p>Registered, Active<br>UEI EN9HWY8JB926 · CAGE 9F0C4</p></div><div class="x-card"><h3>PMP Certified</h3><p>Project Management Professional (PMI), 2026</p></div></div>
 </section>
 
 <!-- ═══ NAICS CODES ═══ -->
@@ -1610,6 +1632,13 @@ b.addEventListener('click',function(){set(!m.classList.contains('open'))});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 document.addEventListener('click',function(e){if(!e.target.closest('nav'))set(false)});})();
+</script>
+<script>
+document.querySelectorAll('.sub-toggle').forEach(function(b){b.addEventListener('click',function(){
+var li=b.parentNode,o=!li.classList.contains('open');
+document.querySelectorAll('.has-sub').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false)});
+li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',function(e){if(!e.target.closest('.has-sub')||e.target.closest('a'))document.querySelectorAll('.has-sub.open').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false);document.activeElement.blur()})});
 </script>
 </body>
 </html>
