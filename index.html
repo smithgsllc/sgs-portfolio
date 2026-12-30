@@ -1250,6 +1250,15 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
 #join-form .join-done p { margin:0 0 8px; font-size:21px; color:#fff; }
 #join-form .join-done .join-done-title { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:38px; color:#e2c675; }
 #join-form .join-ok { width:100%; margin-top:18px; }
+.nav-toggle{display:none}
+@media (max-width:1000px){
+ nav .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;margin-left:auto;flex:none;background:none;border:1px solid rgba(160,120,40,.55);border-radius:4px;cursor:pointer}
+ .nav-toggle span{display:block;height:2px;background:#1a2740}
+ nav .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;margin:0;padding:6px 22px 14px;background:#0b1224;border-bottom:3px solid #c9a84c;max-height:calc(100vh - 70px);overflow:auto;list-style:none;z-index:200}
+ nav .nav-links.open li{width:100%}
+ nav .nav-links.open a{display:block;padding:12px 0;color:#fff;font-size:13px;border-bottom:1px solid rgba(255,255,255,.1)}
+ nav .nav-links.open a.cap-download-btn{color:#c9a84c !important;background:none !important;border:0 !important;box-shadow:none !important;padding:12px 0 !important}
+}
 </style>
 </head>
 <body>
@@ -1261,7 +1270,6 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
   <p class="hero-slogan">Strategic Execution.<br><span>Operational Excellence.</span><br>Mission Readiness.</p>
   <p class="hero-tagline">Program Management, Cloud Migration &amp; Cyber Compliance Delivery for Federal, Defense &amp; Public Sector Missions</p>
   <div style="margin-top:28px;">
-    <a href="https://calendly.com/smithgovernmentservices/15min" target="_blank" rel="noopener" class="book-btn">Schedule a Consultation</a>
     <a href="SGS-Capability-Statement.pdf" download class="cap-download-btn-outline">Download Capability Statement (PDF)</a>
   </div>
   <div class="hero-badge">
@@ -1278,9 +1286,10 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
 <!-- ═══ NAV ═══ -->
 <nav>
   <div class="nav-name">Smith Government Services, LLC</div>
-  <a href="https://calendly.com/smithgovernmentservices/15min" target="_blank" rel="noopener" class="book-btn nav-book-mobile">Book a Call</a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-menu">
     <li><a href="#overview">Who We Are</a></li>
+    <li><a href="#leaders">Founder</a></li>
     <li><a href="#competencies">Services</a></li>
     <li><a href="#serve">Who We Serve</a></li>
     <li><a href="#why">Why SGS</a></li>
@@ -1289,7 +1298,6 @@ footer#contact-sgs { flex-wrap:wrap !important; row-gap:12px !important; }
     <li><a href="#contracts">Partner</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="SGS-Capability-Statement.pdf" download class="cap-download-btn">Download PDF</a></li>
-    <li><a href="https://calendly.com/smithgovernmentservices/15min" target="_blank" rel="noopener" id="nav-book">Book a Call</a></li>
   </ul>
 </nav>
 
@@ -1594,6 +1602,14 @@ window.addEventListener('resize', sendHeight);
       .then(function(){ send.disabled=false; });
   });
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.nav-toggle'),m=document.getElementById('nav-menu');
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('nav'))set(false)});})();
 </script>
 </body>
 </html>
